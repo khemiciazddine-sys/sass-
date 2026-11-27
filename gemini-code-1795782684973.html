@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The SaaS, Automation &amp; Funnels Stack | Tools I Recommend</title>
+  <meta name="description" content="A curated directory of SaaS tools, automation platforms and funnel builders. Filter by category or search to find the right stack." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #131822;
+      --muted: #586274;
+      --border: #e2e6ee;
+      --accent: #0f62fe;
+      --accent-hover: #0353e9;
+      --tag-bg: #eef3ff;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 56px 0 32px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 1rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 32px 0 48px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>The SaaS, Automation &amp; Funnels Stack</h1>
+      <p class="subtitle">Curated tools for workflow automation, core business operations, and conversion funnels.</p>
+    </header>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search tools..." />
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="automation">Automation</button>
+        <button class="filter-btn" data-category="saas">SaaS</button>
+        <button class="filter-btn" data-category="funnels">Funnels</button>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+  </div>
+
+  <footer>
+    <div class="container">Curated Stack Directory</div>
+  </footer>
+
+  <script>
+    const DATA = [
+      {
+        id: "automation",
+        title: "Automation",
+        tools: [
+          { name: "Make", badge: "Workflows", desc: "Visual scenario automation across APIs, webhooks, and apps.", url: "#make-link" },
+          { name: "n8n", badge: "AI & Custom", desc: "Flexible node-based automation with AI agents and custom logic.", url: "#n8n-link" },
+          { name: "Zapier", badge: "Integrations", desc: "Connect everyday apps with automated triggers and actions.", url: "#zapier-link" }
+        ]
+      },
+      {
+        id: "saas",
+        title: "Core SaaS",
+        tools: [
+          { name: "MailerLite", badge: "Email", desc: "Email campaigns, automation sequences, and subscriber forms.", url: "#mailerlite-link" },
+          { name: "Shopify", badge: "Commerce", desc: "Online store infrastructure for products and digital sales.", url: "#shopify-link" },
+          { name: "Notion", badge: "Workspace", desc: "Centralized docs, databases, and operational workflows.", url: "#notion-link" }
+        ]
+      },
+      {
+        id: "funnels",
+        title: "Funnels",
+        tools: [
+          { name: "ClickFunnels", badge: "Funnels", desc: "Landing pages, checkout flows, and conversion funnels.", url: "#clickfunnels-link" },
+          { name: "Systeme.io", badge: "All-in-One", desc: "Funnels, email sequences, and digital offers in one place.", url: "#systeme-link" },
+          { name: "Framer", badge: "Landing Pages", desc: "Fast, responsive websites and product landing pages.", url: "#framer-link" }
+        ]
+      }
+    ];
+
+    const sectionsEl = document.getElementById("sections");
+    const searchInput = document.getElementById("searchInput");
+    const filtersEl = document.getElementById("filters");
+    let currentCategory = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      sectionsEl.innerHTML = "";
+
+      DATA.forEach((sec) => {
+        if (currentCategory !== "all" && currentCategory !== sec.id) return;
+
+        const matching = sec.tools.filter((t) =>
+          !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.badge.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q)
+        );
+
+        if (!matching.length) return;
+
+        const cards = matching.map((t) => `
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">${t.name}</h3>
+                <span class="badge">${t.badge}</span>
+              </div>
+              <p class="card-desc">${t.desc}</p>
+            </div>
+            <a class="btn" href="${t.url}" target="_blank" rel="noopener noreferrer">Open Tool</a>
+          </article>
+        `).join("");
+
+        const div = document.createElement("section");
+        div.className = "section";
+        div.innerHTML = `<h2 class="section-title">${sec.title}</h2><div class="grid">${cards}</div>`;
+        sectionsEl.appendChild(div);
+      });
+    }
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filtersEl.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.category;
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
